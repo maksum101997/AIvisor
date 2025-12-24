@@ -334,7 +334,7 @@ class WindowManager:
         
         if hwnd:
             CrossPlatformAPI.set_click_through(hwnd, self.click_through_enabled)
-            status = "ВЫКЛ" if self.click_through_enabled else "ВКЛ"
+            status = "ВКЛ" if self.click_through_enabled else "ВЫКЛ"
             action = "проходят" if self.click_through_enabled else "блокируются"
             print(f"Режим кликабельности: {status} (клики {action})")
     
@@ -477,7 +477,7 @@ class Application:
                 
                 key = cv2.waitKey(1) & 0xFF
                 if key == ord("q"):
-                    b 
+                    break
     
     def _should_exit(self) -> bool:
         """Проверяет условия выхода"""
@@ -488,7 +488,8 @@ class Application:
             return True
         
         if PlatformDetector.is_windows():
-            hwnd = CrossPlatf .created and (not hwnd or hwnd == 0):
+            hwnd = CrossPlatformAPI.get_window_handle(self.config.window_name)
+            if self.window.created and (not hwnd or hwnd == 0):
                 return True
         
         return False
